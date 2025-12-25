@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>内容预览</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .container {
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 5px;
+    }
+    button {
+      padding: 8px 16px;
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    button:hover {
+      background-color: #3367d6;
+    }
+    #content {
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    pre {
+      white-space: pre-wrap;
+      background-color: #f8f9fa;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #eaecef;
+    }
+    .markdown-body img {
+      max-width: 100%;
+    }
+    .markdown-body table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .markdown-body table th,
+    .markdown-body table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    .markdown-body table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .markdown-body table th {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      text-align: left;
+      background-color: #4285f4;
+      color: white;
+    }
+    .markdown-body blockquote {
+      border-left: 4px solid #ddd;
+      padding-left: 16px;
+      color: #666;
+      margin-left: 0;
+    }
+    .markdown-body code {
+      background-color: #f6f8fa;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    .loading {
+      text-align: center;
+      padding: 20px;
+      font-size: 18px;
+      color: #666;
+    }
+    .status-message {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      background-color: #e8f0fe;
+      border-left: 4px solid #4285f4;
+      display: none;
+    }
+  </style>
+  <!-- 添加Marked.js库用于Markdown渲染 -->
+  <script src="./lib/marked.min.js"></script>
+  <!-- 添加html2pdf.js库用于PDF转换 -->
+  <script src="./lib/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <button id="downloadBtn">下载</button>
+      <button id="copyBtn">复制内容</button>
+    </div>
+    <div>
+      <span id="formatLabel"></span>
+    </div>
+  </div>
+  
+  <div id="statusMessage" class="status-message"></div>
+  
+  <div class="container">
+    <div id="loading" class="loading">加载中，请稍候...</div>
+    <div id="content" class="markdown-body" style="display: none;"></div>
+  </div>
+  
+  <!-- 使用外部JavaScript文件替代内联脚本 -->
+  <script src="./preview.js"></script>
+</body>
+</html>

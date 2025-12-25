@@ -1,0 +1,77 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 从附件中提取的渐变定义 -->
+    <linearGradient gradientUnits="userSpaceOnUse" y2="50" x2="25" y1="25" x1="55" id="petalGradient1">
+      <stop stop-opacity="0.8" stop-color="#FF6673"></stop>
+      <stop stop-opacity="0.24" stop-color="#FF598B" offset="1"></stop>
+    </linearGradient>
+    
+    <linearGradient gradientUnits="userSpaceOnUse" y2="48" x2="26" y1="20" x1="60" id="petalGradient2">
+      <stop stop-color="#FF6673"></stop>
+      <stop stop-opacity="0.36" stop-color="#FF598B" offset="1"></stop>
+    </linearGradient>
+    
+    <linearGradient id="downloadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4834d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#686de0;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 阴影滤镜 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+    
+    <!-- 裁剪路径 -->
+    <clipPath id="petalClip">
+      <rect x="15" y="20" width="50" height="32"/>
+    </clipPath>
+  </defs>
+  
+  <!-- 背景圆形 -->
+  <circle cx="60" cy="60" r="55" fill="white" stroke="#f0f0f0" stroke-width="2" filter="url(#shadow)"/>
+  
+  <!-- 使用附件中的花瓣图形 -->
+  <g clip-path="url(#petalClip)" transform="translate(5, 10) scale(1.2)">
+    <!-- 第一个花瓣形状 -->
+    <path fill="url(#petalGradient1)" d="M15.8086 28.3374C15.8086 41.4053 26.0665 52 38.7158 52H46.7884V43.6626C46.7884 30.5947 36.5306 20 23.8813 20H15.8086V28.3374Z"></path>
+    
+    <!-- 第二个花瓣形状 -->
+    <path fill="url(#petalGradient2)" d="M28.9962 45C38.8109 45 46.7706 36.5672 46.7706 26.4538V20H40.5065C30.6903 20 22.5854 28.2007 22.5854 38.3127V45H28.9962Z"></path>
+  </g>
+  
+  <!-- 抽象下载图标 -->
+  <!-- 下载箭头主体 -->
+  <rect x="70" y="65" width="4" height="20" fill="url(#downloadGradient)" rx="2"/>
+  
+  <!-- 箭头头部 -->
+  <path d="M 65 80 L 72 87 L 79 80" 
+        stroke="url(#downloadGradient)" 
+        stroke-width="3" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        fill="none"/>
+  
+  <!-- 下载托盘/容器 -->
+  <rect x="60" y="90" width="24" height="8" 
+        fill="none" 
+        stroke="url(#downloadGradient)" 
+        stroke-width="2" 
+        rx="2"/>
+  
+  <!-- 抽象装饰元素 -->
+  <circle cx="85" cy="70" r="2" fill="#686de0" opacity="0.6"/>
+  <circle cx="90" cy="75" r="1.5" fill="#4834d4" opacity="0.4"/>
+  <circle cx="88" cy="82" r="1" fill="#686de0" opacity="0.5"/>
+  
+  <!-- 连接花瓣和下载图标的装饰线 -->
+  <path d="M 65 55 Q 70 60, 68 65" 
+        stroke="#ddd" 
+        stroke-width="1" 
+        fill="none" 
+        opacity="0.6"/>
+  
+  <!-- 整体装饰圆点 -->
+  <circle cx="30" cy="75" r="1.5" fill="#FF6673" opacity="0.3"/>
+  <circle cx="95" cy="35" r="1" fill="#4834d4" opacity="0.3"/>
+  <circle cx="25" cy="35" r="1" fill="#FF598B" opacity="0.4"/>
+</svg>

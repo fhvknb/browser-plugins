@@ -1,0 +1,30 @@
+/* 图片下载助手 - 样式 */
+
+.download-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    opacity: 0.8;
+    user-select: none;
+}
+
+.download-button:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.download-button span {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
